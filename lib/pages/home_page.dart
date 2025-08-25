@@ -1,26 +1,34 @@
 import 'package:flutter/material.dart';
+import 'package:front_app/pages/Home/Title.dart';
+import 'package:front_app/pages/Home/StartImg.dart';
+import 'package:front_app/components/Buttons/Dropdown.dart';
 
 class HomePage extends StatelessWidget {
-  const HomePage({Key? key}) : super(key: key);
+  const HomePage({super.key}); // Make constructor const for immutability
 
   @override
   Widget build(BuildContext context) {
+    final double deviceHeight = MediaQuery.of(context).size.height;
+    final double deviceWidth = MediaQuery.of(context).size.width;
     return Scaffold(
       appBar: AppBar(
-        title: Text('dynamite is king', style: TextStyle(color: Colors.red)),
+        title: TitleHomePage(),
         backgroundColor: Colors.black,
         centerTitle: true,
         elevation: 0,
       ),
-
-      body: Container(
-        decoration: BoxDecoration(
-          image: DecorationImage(
-            fit : BoxFit.cover,
-            image: AssetImage(
-              'assets/images/0783f3e8-0792-404c-8cb2-46694f0cd467.jpeg',
+      body: SafeArea(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            SizedBox(
+              height: deviceHeight * 0.71,
+              width: deviceWidth,
+              child: StartImg(),
             ),
-          ),
+            Dropdown(),
+          ],
         ),
       ),
     );
